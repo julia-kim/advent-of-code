@@ -29,7 +29,6 @@ fun main() {
                 ?: program.firstOrNull { it == 'o' } ?: break@loop
                 if (value == instruction) program.remove(instruction)
                 distance = i
-                println(program)
                 continue@loop
             }
         }
