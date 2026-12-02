@@ -1,0 +1,31 @@
+fun main() {
+    fun part1(input: List<String>): Int {
+        val program = input[0].toMutableList()
+        val waypoints = sequenceOf('r', 'o', 'y', 'g', 'b', 'v').repeat()
+        var distance = 0
+        while (program.isNotEmpty()) {
+            loop@ for ((i, value) in waypoints.withIndex()) {
+                if (i == 0) continue@loop // start at a red waypoint
+                val instruction = program.firstOrNull() ?: break@loop
+                if (value == instruction) program.removeFirst()
+                distance = i
+                continue@loop
+            }
+        }
+        return distance
+    }
+
+    fun part2(input: List<String>): Int {
+        return input.size
+    }
+
+    check(part1(listOf("obbvb")) == 16)
+
+    val input = readInput("Day02")
+    print("Day 1: ")
+    part1(input).println()
+    print("Day 2: ")
+    part2(input).println()
+}
+
+fun <T> Sequence<T>.repeat() = sequence { while (true) yieldAll(this@repeat) }
